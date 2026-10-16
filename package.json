@@ -1,0 +1,15 @@
+{
+  "name": "skilltrack-dashboard",
+  "version": "1.0.0",
+  "private": true,
+  "description": "SkillTrack - All-in-One Student Dashboard",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "devDependencies": {
+    "vite": "^6.0.0"
+  }
+}

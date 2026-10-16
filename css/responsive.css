@@ -1,0 +1,163 @@
+@media (max-width: 1024px) {
+    .sidebar {
+        width: 220px;
+        min-width: 220px;
+        padding: 24px 16px;
+    }
+
+    .main-content {
+        padding: 24px;
+    }
+
+    .stats-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .content-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .cards-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+/* ==============================
+   MOBILE RESPONSIVE DESIGN
+================================ */
+
+@media (max-width: 768px) {
+    .app-container {
+        flex-direction: column;
+    }
+
+    /* Sidebar moves to the top */
+    .sidebar {
+        width: 100%;
+        min-width: 0;
+        padding: 18px;
+        position: relative;
+    }
+
+    .sidebar nav {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 8px;
+    }
+
+    .menu-title {
+        grid-column: 1 / -1;
+    }
+
+    .nav-link {
+        width: 100%;
+        justify-content: flex-start;
+        font-size: 13px;
+        padding: 10px;
+    }
+
+    .sidebar-note {
+        display: none;
+    }
+
+    /* Main content */
+    .main-content {
+        width: 100%;
+        padding: 20px 16px;
+    }
+
+    .topbar {
+        flex-wrap: wrap;
+        gap: 16px;
+    }
+
+    .student-profile {
+        margin-left: 0;
+    }
+
+    .stats-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+    }
+
+    .content-grid,
+    .cards-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .page-header {
+        flex-wrap: wrap;
+        gap: 12px;
+    }
+
+    /* Schedule can scroll horizontally */
+    .schedule-grid {
+        min-width: 650px;
+    }
+
+    .schedule-container {
+        width: 100%;
+        overflow-x: auto;
+    }
+
+    /* Tables can scroll horizontally */
+    .table-container {
+        width: 100%;
+        overflow-x: auto;
+    }
+
+    table {
+        min-width: 550px;
+    }
+
+    /* Forms */
+    .form-row {
+        grid-template-columns: 1fr;
+    }
+
+    input,
+    select,
+    textarea {
+        max-width: 100%;
+    }
+}
+
+/* ==============================
+   SMALL MOBILE SCREENS
+================================ */
+
+@media (max-width: 480px) {
+    .main-content {
+        padding: 16px 12px;
+    }
+
+    .sidebar {
+        padding: 14px 12px;
+    }
+
+    .stats-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .nav-link {
+        font-size: 12px;
+        padding: 9px 8px;
+    }
+
+    .stat-card,
+    .content-card {
+        padding: 16px;
+    }
+
+    .page-title {
+        font-size: 22px;
+    }
+
+    .page-subtitle {
+        font-size: 13px;
+    }
+
+    button {
+        max-width: 100%;
+    }
+}

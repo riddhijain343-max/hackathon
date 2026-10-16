@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SkillTrack | Student Dashboard</title>
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/responsive.css">
+</head>
+
+<body>
+
+    <div class="app-container">
+
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <h2 class="logo">✳ SkillTrack</h2>
+
+            <p class="menu-title">WORKSPACE</p>
+
+            <nav>
+                <button class="nav-link active" data-page="dashboard">
+                    🏠 Dashboard
+                </button>
+
+                <button class="nav-link" data-page="attendance">
+                    📊 Attendance
+                </button>
+
+                <button class="nav-link" data-page="schedule">
+                    📅 My Schedule
+                </button>
+
+                <button class="nav-link" data-page="tasks">
+                    ✅ Tasks
+                </button>
+
+                <p class="menu-title">MY LEARNING</p>
+
+                <button class="nav-link" data-page="certificates">
+                    🏆 Certificates
+                </button>
+
+                <button class="nav-link" data-page="projects">
+                    💻 My Projects
+                </button>
+            </nav>
+
+            <div class="sidebar-note">
+                <h4>Keep Growing! ✨</h4>
+                <p>Small steps today, big skills tomorrow.</p>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+
+            <header class="topbar">
+                <div>
+                    <p class="breadcrumb">MY WORKSPACE / OVERVIEW</p>
+                    <h1 id="page-title">Your Learning Space</h1>
+                    <p id="page-subtitle">
+                        Manage your college life in one place.
+                    </p>
+                </div>
+
+                <div class="student-profile">
+                    <div class="avatar">S</div>
+                    <span>Student</span>
+                </div>
+            </header>
+
+            <!-- Dashboard -->
+            <section id="dashboard" class="page active">
+                <div class="stats-grid">
+
+                    <article class="stat-card">
+                        <span>📊</span>
+                        <p>Attendance</p>
+                        <h2 id="attendance-stat">82%</h2>
+                    </article>
+
+                    <article class="stat-card">
+                        <span>📅</span>
+                        <p>Today's Classes</p>
+                        <h2 id="classes-stat">3</h2>
+                    </article>
+
+                    <article class="stat-card">
+                        <span>✅</span>
+                        <p>Pending Tasks</p>
+                        <h2 id="tasks-stat">3</h2>
+                    </article>
+
+                    <article class="stat-card">
+                        <span>🏆</span>
+                        <p>Certificates</p>
+                        <h2 id="certificates-stat">2</h2>
+                    </article>
+
+                </div>
+
+                <div class="content-grid">
+                    <article class="content-card">
+                        <h3>Today's Classes</h3>
+                        <div id="today-classes"></div>
+                    </article>
+
+                    <article class="content-card">
+                        <h3>Upcoming Tasks</h3>
+                        <div id="dashboard-tasks"></div>
+
+                        <button class="primary-btn" data-page="tasks">
+                            View All Tasks →
+                        </button>
+                    </article>
+                </div>
+
+                <article class="content-card">
+                    <h3>Attendance Overview</h3>
+                    <div id="attendance-overview"></div>
+                </article>
+            </section>
+
+            <!-- Attendance -->
+            <section id="attendance" class="page">
+                <article class="content-card">
+                    <h2>Attendance Tracker</h2>
+                    <p>Track your attendance for each subject.</p>
+
+                    <div class="table-container">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Subject</th>
+                                    <th>Attended</th>
+                                    <th>Total Classes</th>
+                                    <th>Percentage</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="attendance-table"></tbody>
+                        </table>
+                    </div>
+                </article>
+            </section>
+
+            <!-- Schedule -->
+            <section id="schedule" class="page">
+                <article class="content-card">
+                    <h2>Weekly Timetable</h2>
+                    <p>Your classes from Monday to Friday.</p>
+
+                    <div id="weekly-schedule" class="schedule-grid"></div>
+                </article>
+            </section>
+
+            <!-- Tasks -->
+            <section id="tasks" class="page">
+                <article class="content-card">
+                    <div class="section-heading">
+                        <div>
+                            <h2>My Tasks</h2>
+                            <p>Manage assignments and deadlines.</p>
+                        </div>
+
+                        <button id="add-task-btn" class="primary-btn">
+                            + Add Task
+                        </button>
+                    </div>
+
+                    <form id="task-form" class="form hidden">
+                        <label for="task-name">Task Name</label>
+                        <input id="task-name" type="text" required placeholder="Enter task name">
+
+                        <label for="task-deadline">Deadline</label>
+                        <input id="task-deadline" type="date" required>
+
+                        <button class="primary-btn" type="submit">
+                            Save Task
+                        </button>
+                    </form>
+
+                    <div id="task-list"></div>
+                </article>
+            </section>
+
+            <!-- Certificates -->
+            <section id="certificates" class="page">
+                <article class="content-card">
+                    <div class="section-heading">
+                        <h2>My Certificates</h2>
+                        <button id="add-certificate-btn" class="primary-btn">
+                            + Add Certificate
+                        </button>
+                    </div>
+
+                    <form id="certificate-form" class="form hidden">
+                        <label for="certificate-name">Certificate Name</label>
+                        <input id="certificate-name" required type="text">
+
+                        <label for="certificate-issuer">Issued By</label>
+                        <input id="certificate-issuer" required type="text">
+
+                        <label for="certificate-date">Date Earned</label>
+                        <input id="certificate-date" type="date">
+
+                        <label for="certificate-link">Certificate Link</label>
+                        <input id="certificate-link" type="url">
+
+                        <button class="primary-btn" type="submit">
+                            Save Certificate
+                        </button>
+                    </form>
+
+                    <div id="certificate-list" class="cards-grid"></div>
+                </article>
+            </section>
+
+            <!-- Projects -->
+            <section id="projects" class="page">
+                <article class="content-card">
+                    <div class="section-heading">
+                        <h2>My Projects</h2>
+                        <button id="add-project-btn" class="primary-btn">
+                            + Add Project
+                        </button>
+                    </div>
+
+                    <form id="project-form" class="form hidden">
+                        <label for="project-name">Project Name</label>
+                        <input id="project-name" required type="text">
+
+                        <label for="project-description">Description</label>
+                        <textarea id="project-description" required></textarea>
+
+                        <label for="project-tech">Technologies</label>
+                        <input id="project-tech" type="text" placeholder="HTML, CSS, JavaScript">
+
+                        <label for="project-github">GitHub Link</label>
+                        <input id="project-github" type="url">
+
+                        <button class="primary-btn" type="submit">
+                            Save Project
+                        </button>
+                    </form>
+
+                    <div id="project-list" class="cards-grid"></div>
+                </article>
+            </section>
+
+        </main>
+    </div>
+
+    <script src="js/attendance.js"></script>
+    <script src="js/tasks.js"></script>
+    <script src="js/schedule.js"></script>
+    <script src="js/certificates.js"></script>
+    <script src="js/main.js"></script>
+
+</body>
+
+</html>
